@@ -156,6 +156,16 @@
     }, 6000);
     addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
   }
+ else if (!reduce && "IntersectionObserver" in window) {
+    // جایگزین سبک بدون GSAP در صورت عدم دسترسی به CDN
+    document.documentElement.classList.add("no-gsap");
+    const fio = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("in"); fio.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    $$(".reveal").forEach(n => fio.observe(n));
+  }
 
   // کج‌شدن سه‌بعدی نرم فقط با ماوس دقیق
   if (!reduce && finePointer) {
