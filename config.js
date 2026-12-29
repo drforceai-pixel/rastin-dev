@@ -1,7 +1,7 @@
 /* اطلاعات خودت را فقط همین‌جا تغییر بده */
 window.SITE = {
   telegram: "https://t.me/suppforce",
-  instagram: "",
+  instagram: "https://www.instagram.com/dr.force.ai?jplx=OG4yeGRjdGw2d2Fq",
   available: true,
   location: "سرخس، ایران",          // اگر نمی‌خواهی نمایش داده شود: ""
   education: "پایه نهم – در حال تحصیل", // اگر نمی‌خواهی نمایش داده شود: ""
