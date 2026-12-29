@@ -1,7 +1,7 @@
 /* اطلاعات خودت را فقط همین‌جا تغییر بده */
 window.SITE = {
-  telegram: "",   // مثال: "https://t.me/USERNAME"
-  instagram: "",  // مثال: "https://instagram.com/USERNAME"
+  telegram: "https://t.me/suppforce",
+  instagram: "",
   available: true,
   location: "سرخس، ایران",          // اگر نمی‌خواهی نمایش داده شود: ""
   education: "پایه نهم – در حال تحصیل", // اگر نمی‌خواهی نمایش داده شود: ""
