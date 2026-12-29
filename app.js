@@ -204,11 +204,11 @@
   const ctx = c && c.getContext("2d");
   if (!ctx) return;
   const weak = (navigator.hardwareConcurrency || 4) <= 2;
-  const N = weak ? 55 : window.innerWidth < 700 ? 95 : 170;
+  const N = weak ? 28 : window.innerWidth < 700 ? 42 : 72;
   const pts = Array.from({ length: N }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 2 - 1 }));
   let w = 0, h = 0, mx = 0, my = 0, rafId = 0;
   const resize = () => {
-    const d = Math.min(window.devicePixelRatio || 1, 1.5);
+    const d = Math.min(window.devicePixelRatio || 1, 1.25);
     w = window.innerWidth;
     h = window.innerHeight;
     c.width = Math.round(w * d);
