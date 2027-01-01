@@ -16,13 +16,23 @@
 <meta property="og:title" content="RASTIN DEV | طراح ربات تلگرام">
 <meta property="og:description" content="ربات‌های اختصاصی، فروشگاهی و پشتیبانی برای تلگرام.">
 <meta property="og:image" content="https://drforceai-pixel.github.io/rastin-dev/og.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RASTIN DEV — طراح ربات تلگرام">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RASTIN DEV | طراح ربات تلگرام">
+<meta name="twitter:description" content="ربات‌های اختصاصی، فروشگاهی و پشتیبانی برای تلگرام.">
+<meta name="twitter:image" content="https://drforceai-pixel.github.io/rastin-dev/og.svg">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="manifest" href="./site.webmanifest">
 <script src="./font-a.js"></script>
 <script src="./font-b.js"></script>
 <script src="./font-c.js"></script>
 <script src="./font-apply.js"></script>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=3">
+<noscript><style>@media(max-width:820px){nav{display:flex}.menu-btn{display:none}}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
@@ -51,7 +61,9 @@
 </svg>
 
 <canvas id="bg" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="ambient" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
 
 <header class="nav glass" id="top">
   <a class="logo" href="#home" dir="ltr" aria-label="RASTIN DEV — بازگشت به ابتدای صفحه"><span>RASTIN</span><i>DEV</i></a>
@@ -96,6 +108,7 @@
             <img id="photo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="تصویر راستین جهان‌بختی" width="420" height="420" decoding="async">
           </div>
         </div>
+        <div class="cube" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="chip c1 glass" aria-hidden="true"><svg class="icon"><use href="#i-bot"/></svg><span dir="ltr">Bot</span></div>
         <div class="chip c2 glass" aria-hidden="true"><svg class="icon"><use href="#i-bolt"/></svg><span dir="ltr">API</span></div>
         <div class="chip c3 glass" aria-hidden="true"><svg class="icon"><use href="#i-db"/></svg><span dir="ltr">DB</span></div>
@@ -115,8 +128,8 @@
       <div class="glass panel facts reveal">
         <dl>
           <div><dt>نام</dt><dd>راستین جهان‌بختی</dd></div>
-          <div data-f="location"><dt>موقعیت</dt><dd></dd></div>
-          <div data-f="education"><dt>تحصیلات</dt><dd></dd></div>
+          <div data-f="location"><dt>موقعیت</dt><dd>سرخس، ایران</dd></div>
+          <div data-f="education"><dt>تحصیلات</dt><dd>پایه نهم – در حال تحصیل</dd></div>
           <div><dt>زبان</dt><dd>فارسی</dd></div>
           <div class="wide"><dt>همکاری</dt><dd>پروژه‌ای – امکان انجام روزانه یک پروژه</dd></div>
         </dl>
@@ -185,12 +198,12 @@
       <p class="status" id="status"></p>
       <p class="contact-lead">ایده‌ات را بگو تا درباره ساخت ربات آن صحبت کنیم.</p>
       <div class="social-links" aria-label="راه‌های ارتباطی">
-        <a class="social-link telegram" href="https://t.me/Dr_force1" target="_blank" rel="noopener noreferrer" aria-label="ورود به کانال تلگرام Dr Force">
+        <a class="social-link telegram" href="https://t.me/Dr_force1" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در تلگرام با Dr Force">
           <img class="social-icon" src="./assets/icon-telegram.svg" alt="" width="34" height="34">
-          <span><b>کانال تلگرام</b><small>ورود به تلگرام</small></span>
+          <span><b>تلگرام اصلی</b><small>ورود به تلگرام</small></span>
           <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="social-link telegram" href="https://t.me/suppforce" target="_blank" rel="noopener noreferrer" aria-label="ورود به پشتیبانی تلگرام">
+        <a class="social-link telegram" data-link="telegram" href="https://t.me/suppforce" target="_blank" rel="noopener noreferrer" aria-label="ورود به پشتیبانی تلگرام">
           <img class="social-icon" src="./assets/icon-telegram.svg" alt="" width="34" height="34">
           <span><b>پشتیبانی تلگرام</b><small>ورود به تلگرام</small></span>
           <span class="social-arrow" aria-hidden="true">↗</span>
@@ -200,12 +213,12 @@
           <span><b>پشتیبانی روبیکا</b><small>ورود به روبیکا</small></span>
           <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="social-link telegram" href="https://t.me/ForcePrompt" target="_blank" rel="noopener noreferrer" aria-label="ورود به کانال پرامپت">
+        <a class="social-link telegram" href="https://t.me/ForcePrompt" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در تلگرام برای پرامپت">
           <img class="social-icon" src="./assets/icon-telegram.svg" alt="" width="34" height="34">
-          <span><b>کانال پرامپت</b><small>ورود به تلگرام</small></span>
+          <span><b>پرامپت</b><small>ورود به تلگرام</small></span>
           <span class="social-arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="social-link instagram" href="https://www.instagram.com/dr.force.ai?jplx=OG4yeGRjdGw2d2Fq" target="_blank" rel="noopener noreferrer" aria-label="ورود به اینستاگرام">
+        <a class="social-link instagram" data-link="instagram" href="https://www.instagram.com/dr.force.ai" target="_blank" rel="noopener noreferrer" aria-label="ورود به اینستاگرام">
           <img class="social-icon" src="./assets/icon-instagram.svg" alt="" width="34" height="34">
           <span><b>اینستاگرام</b><small>مشاهده صفحه</small></span>
           <span class="social-arrow" aria-hidden="true">↗</span>
@@ -226,10 +239,8 @@
   <p><span dir="ltr">© RASTIN DEV</span> — راستین جهان‌بختی</p>
 </footer>
 
-<script src="./config.js" defer></script>
-<script src="./assets-data.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer crossorigin="anonymous"></script>
-<script src="./app.js" defer></script>
+<script src="./config.js?v=3" defer></script>
+<script src="./assets-data.js?v=3" defer></script>
+<script src="./app.js?v=3" defer></script>
 </body>
 </html>

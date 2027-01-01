@@ -1,7 +1,7 @@
-/* اطلاعات خودت را فقط همین‌جا تغییر بده */
+/* اطلاعات خودت را فقط همین‌جا تغییر بده؛ telegram لینک پشتیبانی و instagram لینک اینستاگرام بخش تماس است */
 window.SITE = {
   telegram: "https://t.me/suppforce",
-  instagram: "https://www.instagram.com/dr.force.ai?jplx=OG4yeGRjdGw2d2Fq",
+  instagram: "https://www.instagram.com/dr.force.ai",
   available: true,
   location: "سرخس، ایران",          // اگر نمی‌خواهی نمایش داده شود: ""
   education: "پایه نهم – در حال تحصیل", // اگر نمی‌خواهی نمایش داده شود: ""

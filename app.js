@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const safe = u => typeof u === "string" && /^https?:\/\/[a-z0-9.-]+/i.test(u.trim());
+  const safe = u => typeof u === "string" && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(u.trim());
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -24,8 +24,8 @@
   // تصویر پروفایل (اولویت با نسخه داخلی، سپس فایل profile.jpg در صورت وجود)
   const photo = $("#photo");
   if (photo) {
-    if (window.RASTIN_ASSETS && window.RASTIN_ASSETS.profile) photo.src = window.RASTIN_ASSETS.profile;
     photo.addEventListener("error", () => photo.remove(), { once: true });
+    if (window.RASTIN_ASSETS && window.RASTIN_ASSETS.profile) photo.src = window.RASTIN_ASSETS.profile;
   }
 
   // تصویرسازی برداری اختصاصی برای کارت‌هایی که تصویر ندارند
@@ -49,6 +49,7 @@
       img.loading = "lazy";
       img.decoding = "async";
       img.alt = p.title || "";
+      img.onerror = () => img.remove();
       img.src = p.image;
       img.onload = () => thumb.replaceChildren(img);
       thumb.append(img);
@@ -73,6 +74,10 @@
     card.append(thumb, body);
     list.append(card);
   });
+  if (list && !list.children.length) {
+    const empty = el("p", "note", "نمونه‌کاری برای نمایش ثبت نشده است.");
+    list.append(empty);
+  }
 
   // وضعیت همکاری
   const st = $("#status");
@@ -116,7 +121,7 @@
       menuBtn.setAttribute("aria-label", open ? "بستن منوی ناوبری" : "باز کردن منوی ناوبری");
     });
     $$("a", mainNav).forEach(a => a.addEventListener("click", closeMenu));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && mainNav.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
     document.addEventListener("pointerdown", e => {
       if (!mainNav.classList.contains("open")) return;
       if (!mainNav.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
@@ -137,39 +142,29 @@
     $$("main section").forEach(s => io.observe(s));
   }
 
-  // انیمیشن‌های GSAP؛ در غیاب GSAP یا کاهش حرکت، محتوا کاملاً دیده می‌ماند
-  if (window.gsap && window.ScrollTrigger && !reduce) {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.from(".intro-item", { y: 28, autoAlpha: 0, duration: .75, stagger: .09, ease: "power3.out", clearProps: "opacity,visibility,transform" });
-    gsap.from("#stage", { scale: .88, autoAlpha: 0, duration: 1, ease: "power3.out", clearProps: "opacity,visibility,transform" });
-    gsap.set(".reveal", { autoAlpha: 0, y: 30 });
-    ScrollTrigger.batch(".reveal", {
-      start: "top 90%",
-      once: true,
-      onEnter: b => gsap.to(b, { autoAlpha: 1, y: 0, duration: .65, stagger: .07, ease: "power3.out", overwrite: true, clearProps: "opacity,visibility,transform" })
-    });
-    // شبکه اطمینان برای دیده‌شدن تمام محتوا حتی در صورت پرش لینک یا توقف تایم‌لاین
-    window.setTimeout(() => {
-      $$(".reveal").forEach(n => {
-        if (Number(getComputedStyle(n).opacity) < 0.05) gsap.set(n, { autoAlpha: 1, y: 0, clearProps: "opacity,visibility,transform" });
+  // انیمیشن ظاهرشدن هنگام اسکرول، بدون وابستگی به CDN خارجی
+  const revealEls = $$(".reveal");
+  if (!reduce && "IntersectionObserver" in window && revealEls.length) {
+    document.documentElement.classList.add("js-reveal");
+    const rio = new IntersectionObserver(entries => {
+      entries.forEach((en, i) => {
+        if (en.isIntersecting) {
+          const delay = Math.min(i, 5) * 75;
+          en.target.style.transitionDelay = delay + "ms";
+          en.target.classList.add("in");
+          rio.unobserve(en.target);
+          window.setTimeout(() => { en.target.classList.add("done"); en.target.style.transitionDelay = ""; }, 780 + delay);
+        }
       });
-    }, 6000);
-    addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
-  }
- else if (!reduce && "IntersectionObserver" in window) {
-    // جایگزین سبک بدون GSAP در صورت عدم دسترسی به CDN
-    document.documentElement.classList.add("no-gsap");
-    const fio = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add("in"); fio.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    $$(".reveal").forEach(n => fio.observe(n));
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    revealEls.forEach(n => rio.observe(n));
+    // شبکه اطمینان: هیچ محتوایی برای همیشه پنهان نمی‌ماند
+    window.setTimeout(() => revealEls.forEach(n => n.classList.add("in", "done")), 5000);
   }
 
   // کج‌شدن سه‌بعدی نرم فقط با ماوس دقیق
   if (!reduce && finePointer) {
-    const targets = [...$$(".tilt").map(n => [n, 5, 12.5]), ...($("#stage") ? [[$("#stage"), 8, 8]] : [])];
+    const targets = [...$$(".tilt").map(n => [n, 8, 11]), ...($("#stage") ? [[$("#stage"), 9, 9]] : [])];
     targets.forEach(([node, maxX, maxY]) => {
       if (!node) return;
       node.addEventListener("pointermove", e => {
@@ -177,7 +172,9 @@
         if (!r.width || !r.height) return;
         const x = (e.clientX - r.left) / r.width - .5;
         const y = (e.clientY - r.top) / r.height - .5;
-        node.style.transform = `perspective(1000px) rotateX(${(-y * maxX).toFixed(2)}deg) rotateY(${(x * maxY).toFixed(2)}deg)`;
+        node.style.setProperty("--gx", ((x + .5) * 100).toFixed(1) + "%");
+        node.style.setProperty("--gy", ((y + .5) * 100).toFixed(1) + "%");
+        node.style.transform = `perspective(950px) rotateX(${(-y * maxX).toFixed(2)}deg) rotateY(${(x * maxY).toFixed(2)}deg) translateY(-3px) scale(1.018)`;
       }, { passive: true });
       ["pointerleave", "pointercancel"].forEach(t => node.addEventListener(t, () => { node.style.transform = ""; }));
     });
@@ -199,11 +196,35 @@
     }, { passive: true });
   }
 
+  // پارالاکس لایه‌های هیرو با حرکت اشاره‌گر
+  const stageEl = $("#stage");
+  if (!reduce && finePointer && stageEl) {
+    window.addEventListener("pointermove", e => {
+      stageEl.style.setProperty("--px", (e.clientX / window.innerWidth - .5).toFixed(3));
+      stageEl.style.setProperty("--py", (e.clientY / window.innerHeight - .5).toFixed(3));
+    }, { passive: true });
+  }
+
+  // نوار پیشرفت اسکرول
+  const progress = $("#progress");
+  if (progress) {
+    let ticking = false;
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    updateProgress();
+  }
+
   // پس‌زمینه ذرات سه‌بعدی سبک (بدون کتابخانه)
   const c = $("#bg");
   const ctx = c && c.getContext("2d");
   if (!ctx) return;
-  const weak = (navigator.hardwareConcurrency || 4) <= 2;
+  const weak = (navigator.hardwareConcurrency || 4) <= 2 || Boolean(navigator.connection && navigator.connection.saveData);
   const N = weak ? 28 : window.innerWidth < 700 ? 42 : 72;
   const pts = Array.from({ length: N }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 2 - 1 }));
   let w = 0, h = 0, mx = 0, my = 0, rafId = 0;
@@ -235,13 +256,18 @@
     draw(t);
     rafId = document.hidden ? 0 : requestAnimationFrame(loop);
   };
-  window.addEventListener("resize", resize, { passive: true });
+  let resizeQueued = false;
+  window.addEventListener("resize", () => {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => { resizeQueued = false; resize(); });
+  }, { passive: true });
   document.addEventListener("visibilitychange", () => {
     if (reduce) return;
     if (document.hidden) {
       if (rafId) cancelAnimationFrame(rafId);
       rafId = 0;
-    } else if (!rafId) {
+    } else if (!rafId && !weak) {
       rafId = requestAnimationFrame(loop);
     }
   });
@@ -252,5 +278,5 @@
     }, { passive: true });
   }
   resize();
-  if (!reduce) rafId = requestAnimationFrame(loop);
+  if (!reduce && !weak) rafId = requestAnimationFrame(loop);
 })();
