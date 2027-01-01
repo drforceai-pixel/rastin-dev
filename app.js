@@ -318,7 +318,7 @@
     const rio = new IntersectionObserver(entries => {
       entries.forEach((en, i) => {
         if (en.isIntersecting) {
-          const delay = Math.min(i, 5) * 75;
+          const delay = Math.min(i, 5) * 45;
           en.target.style.transitionDelay = delay + "ms";
           en.target.classList.add("in");
           rio.unobserve(en.target);
@@ -396,11 +396,11 @@
   const ctx = c && c.getContext("2d");
   if (!ctx) return;
   const weak = (navigator.hardwareConcurrency || 4) <= 2 || Boolean(navigator.connection && navigator.connection.saveData);
-  const N = weak ? 28 : window.innerWidth < 700 ? 42 : 72;
+  const N = weak ? 18 : window.innerWidth < 700 ? 26 : 44;
   const pts = Array.from({ length: N }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 2 - 1 }));
   let w = 0, h = 0, mx = 0, my = 0, rafId = 0;
   const resize = () => {
-    const d = Math.min(window.devicePixelRatio || 1, 1.25);
+    const d = Math.min(window.devicePixelRatio || 1, 1);
     w = window.innerWidth;
     h = window.innerHeight;
     c.width = Math.round(w * d);
@@ -423,8 +423,9 @@
     }
     ctx.globalAlpha = 1;
   }
+  let lastFrame = 0;
   const loop = t => {
-    draw(t);
+    if (t - lastFrame >= 33) { lastFrame = t; draw(t); }
     rafId = document.hidden ? 0 : requestAnimationFrame(loop);
   };
   let resizeQueued = false;
